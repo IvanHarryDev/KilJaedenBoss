@@ -8,7 +8,6 @@ export const rand = (a, b) => a + Math.random() * (b - a);
 export const randInt = (a, b) => Math.floor(rand(a, b + 1));
 export const pick = (list) => list[Math.floor(Math.random() * list.length)];
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
 export const add = (a, b) => ({ x: a.x + b.x, y: a.y + b.y, z: a.z + b.z });
 export const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
 export const mul = (a, k) => ({ x: a.x * k, y: a.y * k, z: a.z * k });

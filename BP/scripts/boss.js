@@ -34,6 +34,10 @@ function makeState(boss) {
         dragons: [],
         rage: false,
         lastKnockAt: 0,
+        lastPos: undefined,
+        speed: 0,
+        moving: false,
+        movingSince: 0,
     };
 }
 
@@ -188,7 +192,7 @@ async function abCarrion(st, target) {
                 const dot = to.x * dir.x + to.z * dir.z;
                 if (dot > Math.cos(SPREAD)) {
                     hurt(e, 4 * st.diff.dmg, b);
-                    try { e.addEffect("slowness", 40, { amplifier: 1 }); } catch { }
+                    try { e.addEffect("slowness", 40, { amplifier: 1, showParticles: false }); } catch { }
                     knock(e, c, -0.4, 0.1);
                 }
             }
@@ -291,7 +295,7 @@ async function abVanish(st, target) {
     }
     await wait(st, TIMING.vanish * 0.5);
     end(st);
-    if (isValid(target) && st.phase >= 2) await abFelBolt(st, target);
+    if (isValid(target) && st.phase >= 2) await abFelBolt(st, target); // combo: reaparece y dispara
 }
 
 async function abBeam(st, target) {
@@ -311,7 +315,7 @@ async function abBeam(st, target) {
         aim = lerp(aim, target.location, 0.1);
         const from = beamOrigin(b);
         const to = { x: aim.x, y: aim.y + 0.3, z: aim.z };
-        face(b, to);
+        if (t % 4 === 0) face(b, to);
         line(dim, from, to, 0.9, P.BEAM);
         if (t % 3 === 0) particle(dim, P.GLOW, to);
         if (t % 8 === 0) particle(dim, P.FLASH, to);
@@ -545,9 +549,28 @@ function ambient(st, tick, mode) {
     if (st.phase >= 3 && tick % 9 === 0) aura(dim, c, BOSS.height, BOSS.auraRadius, P.FIRE_TRAIL, 4);
 }
 
+function updateMoving(st, tick, mode) {
+    const b = st.entity;
+    const l = b.location;
+    const prev = st.lastPos ?? l;
+    let d = Math.hypot(l.x - prev.x, l.z - prev.z);
+    if (d > 2) d = 0;
+    st.lastPos = { x: l.x, z: l.z };
+    st.speed = st.speed * 0.8 + d * 0.2;
+
+    let want = st.moving ? st.speed > 0.025 : st.speed > 0.06;
+    if (mode !== "combat" && mode !== "calm") want = false;
+    if (want !== st.moving && tick - st.movingSince >= 10) {
+        st.moving = want;
+        st.movingSince = tick;
+        try { b.setProperty("kj:moving", want); } catch { }
+    }
+}
+
 function updateBoss(st, tick) {
     const b = st.entity;
     const mode = getMode(b);
+    updateMoving(st, tick, mode);
     ambient(st, tick, mode);
 
     if (mode === "statue") {

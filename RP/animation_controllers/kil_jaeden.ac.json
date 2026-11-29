@@ -8,7 +8,7 @@
           "animations": [
             "death"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "statue": "q.property('kj:mode') == 'statue'"
@@ -26,46 +26,46 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -73,7 +73,7 @@
           "animations": [
             "statue"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -91,46 +91,46 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -138,7 +138,7 @@
           "animations": [
             "enter_intermission"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -156,46 +156,46 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -203,7 +203,7 @@
           "animations": [
             "intermission_idle"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -221,46 +221,46 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -268,7 +268,7 @@
           "animations": [
             "intermission_channel"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -286,46 +286,46 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -333,7 +333,7 @@
           "animations": [
             "exit_intermission"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -351,46 +351,46 @@
               "inter_channel": "q.property('kj:mode') == 'inter_channel'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -398,7 +398,7 @@
           "animations": [
             "cast_spell"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -419,43 +419,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -463,7 +463,7 @@
           "animations": [
             "cast_spell_2"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -484,43 +484,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -528,7 +528,7 @@
           "animations": [
             "unleash_fel"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -549,43 +549,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -593,7 +593,7 @@
           "animations": [
             "summon_felfire_spirits"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -614,43 +614,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -658,7 +658,7 @@
           "animations": [
             "carrion_swarm"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -679,43 +679,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -723,7 +723,7 @@
           "animations": [
             "medallion_beam"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -744,43 +744,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -788,7 +788,7 @@
           "animations": [
             "fel_stomp"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -809,43 +809,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -853,7 +853,7 @@
           "animations": [
             "knockback"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -874,43 +874,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -918,7 +918,7 @@
           "animations": [
             "vanish_teleport"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -939,43 +939,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -983,7 +983,7 @@
           "animations": [
             "idle_talking"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.12,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -1004,43 +1004,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -1048,7 +1048,7 @@
           "animations": [
             "walk_combat"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.25,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -1069,43 +1069,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -1113,7 +1113,7 @@
           "animations": [
             "idle_combat"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.25,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -1134,43 +1134,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -1178,7 +1178,7 @@
           "animations": [
             "walk"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.25,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -1199,43 +1199,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm'"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             }
           ]
         },
@@ -1243,7 +1243,7 @@
           "animations": [
             "idle"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.25,
           "transitions": [
             {
               "dead": "q.property('kj:mode') == 'dead'"
@@ -1264,43 +1264,43 @@
               "inter_exit": "q.property('kj:mode') == 'inter_exit'"
             },
             {
-              "a_cast_spell": "q.property('kj:action') == 'cast_spell'"
+              "a_cast_spell": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell'"
             },
             {
-              "a_cast_spell_2": "q.property('kj:action') == 'cast_spell_2'"
+              "a_cast_spell_2": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'cast_spell_2'"
             },
             {
-              "a_unleash_fel": "q.property('kj:action') == 'unleash_fel'"
+              "a_unleash_fel": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'unleash_fel'"
             },
             {
-              "a_summon": "q.property('kj:action') == 'summon'"
+              "a_summon": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'summon'"
             },
             {
-              "a_carrion": "q.property('kj:action') == 'carrion'"
+              "a_carrion": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'carrion'"
             },
             {
-              "a_beam": "q.property('kj:action') == 'beam'"
+              "a_beam": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'beam'"
             },
             {
-              "a_stomp": "q.property('kj:action') == 'stomp'"
+              "a_stomp": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'stomp'"
             },
             {
-              "a_knockback": "q.property('kj:action') == 'knockback'"
+              "a_knockback": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'knockback'"
             },
             {
-              "a_vanish": "q.property('kj:action') == 'vanish'"
+              "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.ground_speed > 0.2"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat'"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.ground_speed > 0.2"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
             }
           ]
         }
