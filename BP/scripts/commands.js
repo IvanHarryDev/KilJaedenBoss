@@ -1,6 +1,6 @@
 import { system } from "@minecraft/server";
 import { ID, DYN } from "./config.js";
-import { add, mul, nearestPlayer, isValid } from "./util.js";
+import { add, mul, nearestPlayer, isValid, playSound } from "./util.js";
 import { getBosses, runAbility, setDifficulty, ABILITY_NAMES } from "./boss.js";
 
 /**
@@ -44,6 +44,10 @@ export function initCommands() {
         case "kj:diff": {
           if (!st) return;
           setDifficulty(st, Number(arg) || 0);
+          break;
+        }
+        case "kj:sound": {
+          if (src) playSound(src.dimension, arg || "kj.boss.cast", src.location, 1, 1);
           break;
         }
         case "kj:clear": {

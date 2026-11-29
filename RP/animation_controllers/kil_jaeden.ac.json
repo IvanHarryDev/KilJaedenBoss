@@ -56,16 +56,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -121,16 +121,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -186,16 +186,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -251,16 +251,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -316,16 +316,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -381,16 +381,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -446,16 +446,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -511,16 +511,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -576,16 +576,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -641,16 +641,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -706,16 +706,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -771,16 +771,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -836,16 +836,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -901,16 +901,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -966,16 +966,16 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -1031,16 +1031,16 @@
               "a_vanish": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'vanish'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -1099,13 +1099,13 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -1164,13 +1164,13 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -1229,13 +1229,13 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "calm_idle": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             }
           ]
         },
@@ -1294,13 +1294,13 @@
               "talk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'talk'"
             },
             {
-              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "combat_walk": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             },
             {
-              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !q.property('kj:moving')"
+              "combat_idle": "q.property('kj:mode') == 'combat' && q.property('kj:action') == 'none' && !(q.has_property('kj:moving') && (q.has_property('kj:moving') && q.property('kj:moving')))"
             },
             {
-              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && q.property('kj:moving')"
+              "calm_walk": "q.property('kj:mode') == 'calm' && q.property('kj:action') == 'none' && (q.has_property('kj:moving') && q.property('kj:moving'))"
             }
           ]
         }

@@ -68,7 +68,6 @@ export function tickDragons(st, tick) {
     const goal = { x: c.x + Math.cos(ang) * r, y: c.y + h, z: c.z + Math.sin(ang) * r };
     const cur = d.location;
     const pos = lerp(cur, goal, 0.3);
-
     const ds = dstate.get(d.id) ?? { cd: randInt(20, DRAGONS.fireMax) };
     dstate.set(d.id, ds);
     const target = ds.cd <= 8 ? nearestPlayer(dim, cur, DRAGONS.range) : undefined;

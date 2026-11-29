@@ -79,6 +79,10 @@ export const SND = Object.freeze({
   VANISH: "kj.boss.vanish",
   PHASE: "kj.boss.phase",
   DEATH: "kj.boss.death",
+  STEP: "kj.boss.step",
+  GROWL: "kj.boss.growl",
+  HURT: "kj.boss.hurt",
+  FLAP: "kj.dragon.flap",
   DRAGON_FIRE: "kj.dragon.fire",
   DRAGON_SPAWN: "kj.dragon.spawn",
 });

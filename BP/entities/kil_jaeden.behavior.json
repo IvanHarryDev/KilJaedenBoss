@@ -48,6 +48,11 @@
           ],
           "default": 0,
           "client_sync": true
+        },
+        "kj:moving": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
         }
       }
     },
