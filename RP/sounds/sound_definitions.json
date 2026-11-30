@@ -160,6 +160,96 @@
           "pitch": 1.0
         }
       ]
+    },
+    "kj.boss.stomp_impact": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/kj/stomp_impact",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "kj.boss.stomp_launch": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/kj/stomp_launch",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "kj.boss.slam_fall": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/kj/slam_fall",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "kj.boss.wave_charge": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/kj/wave_charge",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "kj.boss.wave_release": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/kj/wave_release",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "kj.boss.wave_expand": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/kj/wave_expand",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "kj.boss.death_rumble": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/kj/death_rumble",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "kj.boss.death_pop": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/kj/death_pop",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "kj.boss.death_final": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/kj/death_final",
+          "volume": 1.0,
+          "pitch": 1.0
+        }
+      ]
     }
   }
 }

@@ -17,6 +17,8 @@ export const P = Object.freeze({
   BEAM: "kj:beam_point",
   SPARK: "kj:spark",
   DEATH: "kj:death_burst",
+  DUST: "kj:dust_ring",
+  DEBRIS: "kj:debris",
   RUNE_S: "kj:rune_circle_s",
   RUNE_M: "kj:rune_circle_m",
   RUNE_L: "kj:rune_circle_l",

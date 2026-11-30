@@ -1,5 +1,5 @@
 import { world, system, EntityInitializationCause } from "@minecraft/server";
-import { ID, PROP, DYN, BOSS, TIMING, DIFFICULTIES, SND, LINES } from "./config.js";
+import { ID, PROP, DYN, BOSS, TIMING, DIFFICULTIES, SND, V, LINES } from "./config.js";
 import {
   TAU, sleep, rand, randInt, add, sub, mul, norm, dist, dist2D, lerp, rotY, distToSegment,
   isValid, particle, playSound, targetsNear, playersNear, nearestPlayer, hurt, knock,
@@ -129,7 +129,7 @@ async function channel(st, origin, ticks, name = P.GLOW) {
 async function abFelBolt(st, target) {
   const b = st.entity, dim = b.dimension;
   begin(st, "cast_spell", target);
-  await wait(st, TIMING.cast_spell * 0.25);
+  await wait(st, TIMING.cast_spell * 0.1);
   const from = castOrigin(b);
   playSound(dim, SND.CAST, from, 1.2, 1);
   await channel(st, from, Math.round(TIMING.cast_spell * 0.25));
@@ -137,14 +137,14 @@ async function abFelBolt(st, target) {
     dim, from, dir: sub(aimAt(target), from), speed: 0.85, life: 90, radius: 1, aoe: 2.8,
     damage: 9 * st.diff.dmg, kind: "fel", homing: 0.07, target, source: b,
   });
-  await wait(st, TIMING.cast_spell * 0.5);
+  await wait(st, TIMING.cast_spell * 0.65);
   end(st);
 }
 
 async function abVolley(st, target) {
   const b = st.entity, dim = b.dimension;
   begin(st, "cast_spell_2", target);
-  await wait(st, TIMING.cast_spell_2 * 0.3);
+  await wait(st, TIMING.cast_spell_2 * 0.08);
   const from = castOrigin(b);
   playSound(dim, SND.CAST, from, 1.4, 0.8);
   await channel(st, from, Math.round(TIMING.cast_spell_2 * 0.25), P.SOUL);
@@ -156,7 +156,7 @@ async function abVolley(st, target) {
       damage: 6 * st.diff.dmg, kind: "fel", homing: a === 0 ? 0.04 : 0, target, source: b,
     });
   }
-  await wait(st, TIMING.cast_spell_2 * 0.45);
+  await wait(st, TIMING.cast_spell_2 * 0.65);
   end(st);
 }
 
@@ -165,7 +165,7 @@ async function abSummon(st, target) {
   begin(st, "summon", target);
   playSound(dim, SND.SUMMON, b.location, 1.4, 1);
   runeCircle(dim, b.location, "l");
-  await wait(st, TIMING.summon * 0.35);
+  await wait(st, TIMING.summon * 0.18);
   column(dim, b.location, 5, 0.6, P.PILLAR);
   await summonDragons(st);
   await wait(st, Math.max(1, TIMING.summon * 0.4));
@@ -175,7 +175,7 @@ async function abSummon(st, target) {
 async function abCarrion(st, target) {
   const b = st.entity, dim = b.dimension;
   begin(st, "carrion", target);
-  await wait(st, TIMING.carrion * 0.3);
+  await wait(st, TIMING.carrion * 0.37);
   const c = b.location;
   let dir = norm({ x: target.location.x - c.x, y: 0, z: target.location.z - c.z });
   const origin = castOrigin(b);
@@ -208,66 +208,113 @@ async function abCarrion(st, target) {
 
 async function abUnleash(st, target) {
   const b = st.entity, dim = b.dimension;
+  const T = TIMING.unleash_fel;
+  const RELEASE = Math.round(T * 0.82);
+  const STEPS = Math.max(8, T - RELEASE);
+  const MAX = 18;
   begin(st, "unleash_fel", target);
   const c = b.location;
   runeCircle(dim, c, "l");
-  playSound(dim, SND.WAVE, c, 1.6, 1);
-  title(dim, c, 40, "", "§2¡Saltad!");
-  await wait(st, TIMING.unleash_fel * 0.45);
-  shake(dim, c, 40, 0.5, 1.2);
+  playSound(dim, SND.WAVE_CHARGE, c, 1.6, 1);
+
+  for (let t = 0; t < RELEASE; t++) {
+    const k = t / RELEASE;
+    sphereBurst(dim, add(c, { x: 0, y: 4.5, z: 0 }), 4, 5 * (1 - k) + 0.6, P.GLOW);
+    if (t % 20 === 0) runeCircle(dim, c, "l");
+    if (t === RELEASE - 36) title(dim, c, 45, "", "§2¡Saltad!");
+    if (t >= RELEASE - 36 && t % 5 === 0) ring(dim, c, MAX, 44, P.GLOW, 0.2);
+    if (t % 8 === 0) shake(dim, c, 40, 0.1 + 0.4 * k, 0.4);
+    await wait(st, 1);
+  }
+
+  playSound(dim, SND.WAVE_RELEASE, c, 2.0, 1);
+  playSound(dim, V.EXPLODE, c, 1.2, 0.5);
+  playSound(dim, V.THUNDER, c, 1.0, 0.9);
+  particle(dim, P.RING, { x: c.x, y: c.y + 0.2, z: c.z });
+  particle(dim, P.DUST, c);
+  explosion(dim, add(c, { x: 0, y: 0.6, z: 0 }));
+  shake(dim, c, 50, 0.9, 1.4);
   const hit = new Set();
-  const MAX = 18;
-  for (let r = 1; r <= MAX; r += 0.85) {
+  for (let i = 1; i <= STEPS; i++) {
+    const r = (i / STEPS) * MAX;
+    if (i === 2) playSound(dim, SND.WAVE_EXPAND, c, 1.8, 1);
     ring(dim, c, r, Math.ceil(r * 8), P.GLOW, 0.2);
     ring(dim, c, r, Math.ceil(r * 3), P.PILLAR, 0.1);
-    for (const e of targetsNear(dim, c, r + 1.4)) {
+    for (const e of targetsNear(dim, c, r + 1.6)) {
       const h = dist2D(e.location, c);
-      if (h < r - 1.4 || h > r + 1.4) continue;
+      if (h < r - 1.6 || h > r + 1.6) continue;
       if (Math.abs(e.location.y - c.y) > 1.4) continue;
       if (hit.has(e.id)) continue;
       hit.add(e.id);
       hurt(e, 14 * st.diff.dmg, b);
-      knock(e, c, 1.6, 0.55);
+      knock(e, c, 1.8, 0.6);
     }
     await wait(st, 1);
   }
-  await wait(st, TIMING.unleash_fel * 0.3);
   end(st);
+}
+
+function groundSlam(st, c, power = 1) {
+  const dim = st.entity.dimension;
+  const p = { x: c.x, y: c.y + 0.2, z: c.z };
+  playSound(dim, SND.STOMP_IMPACT, c, 1.7 * power, rand(0.95, 1.05));
+  playSound(dim, V.EXPLODE, c, 1.0 * power, 0.55);
+  playSound(dim, V.THUNDER, c, 0.9 * power, 1.25);
+  particle(dim, P.DUST, p);
+  particle(dim, P.DEBRIS, p);
+  particle(dim, P.RING, p);
+  particle(dim, "minecraft:huge_explosion_emitter", p);
+  explosion(dim, { x: c.x, y: c.y + 0.4, z: c.z });
+  runeCircle(dim, c, "m");
+  shake(dim, c, 45, 0.9 * power, 0.9);
 }
 
 async function abStomp(st, target) {
   const b = st.entity, dim = b.dimension;
+  const T = TIMING.stomp;
+  const tFall = Math.round(T * 0.62);
+  const tHit = Math.round(T * 0.75);
   begin(st, "stomp", target);
-  await wait(st, TIMING.stomp * 0.45);
+  await wait(st, 2);
+  const c0 = b.location;
+  playSound(dim, SND.STOMP_LAUNCH, c0, 1.4, 1);
+  particle(dim, P.DUST, c0);
+  shake(dim, c0, 30, 0.35, 0.4);
+  await wait(st, tFall - 2);
+  playSound(dim, SND.SLAM_FALL, c0, 1.5, 1);
+  await wait(st, tHit - tFall);
   const c = b.location;
-  playSound(dim, SND.STOMP, c, 1.6, 0.9);
-  particle(dim, P.RING, { x: c.x, y: c.y + 0.15, z: c.z });
-  explosion(dim, { x: c.x, y: c.y + 0.3, z: c.z });
-  runeCircle(dim, c, "m");
-  shake(dim, c, 30, 0.7, 0.7);
+  groundSlam(st, c, 1);
   for (const e of targetsNear(dim, c, 9)) {
     hurt(e, 11 * st.diff.dmg, b);
     knock(e, c, 2.2, 0.75);
   }
-  await wait(st, TIMING.stomp * 0.55);
+  await wait(st, 4);
+  playSound(dim, SND.STEP, c, 1.5, 0.6);
+  shake(dim, c, 30, 0.3, 0.3);
+  await wait(st, Math.max(1, T - tHit - 4));
   end(st);
 }
 
 async function abKnockback(st, target) {
   const b = st.entity, dim = b.dimension;
+  const T = TIMING.knockback;
+  const tHit = Math.round(T * 0.92);
   begin(st, "knockback", target);
-  await wait(st, TIMING.knockback * 0.4);
+  await wait(st, Math.round(T * 0.2));
+  playSound(dim, SND.STOMP_LAUNCH, b.location, 1.2, 1.2);
+  await wait(st, Math.round(T * 0.65) - Math.round(T * 0.2));
+  playSound(dim, SND.SLAM_FALL, b.location, 1.2, 1.1);
+  await wait(st, tHit - Math.round(T * 0.65));
   const c = b.location;
-  playSound(dim, SND.STOMP, c, 1.3, 1.3);
-  particle(dim, P.RING, { x: c.x, y: c.y + 0.2, z: c.z });
+  groundSlam(st, c, 0.8);
   particle(dim, P.RING, { x: c.x, y: c.y + 1.2, z: c.z });
   sphereBurst(dim, add(c, { x: 0, y: 1.5, z: 0 }), 30, 1.5, P.SPARK);
-  shake(dim, c, 24, 0.5, 0.5);
   for (const e of targetsNear(dim, c, 10)) {
     hurt(e, 4 * st.diff.dmg, b);
     knock(e, c, 3.2, 0.9);
   }
-  await wait(st, TIMING.knockback * 0.6);
+  await wait(st, Math.max(1, T - tHit));
   end(st);
 }
 
@@ -275,7 +322,7 @@ async function abVanish(st, target) {
   const b = st.entity, dim = b.dimension;
   begin(st, "vanish", target);
   playSound(dim, SND.VANISH, b.location, 1.3, 1);
-  await wait(st, TIMING.vanish * 0.5);
+  await wait(st, TIMING.vanish * 0.35);
   smoke(dim, b.location);
   particle(dim, P.EXPLO, add(b.location, { x: 0, y: 1.5, z: 0 }));
   const t = target.location;
@@ -295,7 +342,7 @@ async function abVanish(st, target) {
     particle(dim, P.EXPLO, add(dest, { x: 0, y: 1.5, z: 0 }));
     playSound(dim, SND.CAST, dest, 1, 0.7);
   }
-  await wait(st, TIMING.vanish * 0.5);
+  await wait(st, TIMING.vanish * 0.65);
   end(st);
   if (isValid(target) && st.phase >= 2) await abFelBolt(st, target);
 }
@@ -304,7 +351,7 @@ async function abBeam(st, target) {
   const b = st.entity, dim = b.dimension;
   begin(st, "beam", target);
   playSound(dim, SND.PHASE, b.location, 1.2, 1.2);
-  await wait(st, TIMING.beam * 0.2);
+  await wait(st, TIMING.beam * 0.14);
 
   let aim = { ...target.location };
   const DUR = Math.round(TIMING.beam * 0.65);
@@ -503,16 +550,30 @@ async function runDeath(st) {
     clearProjectiles();
     const c = b.location;
     playSound(dim, SND.DEATH, c, 2, 1);
+    playSound(dim, SND.DEATH_RUMBLE, c, 2, 1);
+    playSound(dim, V.DRAGON_DEATH, c, 1.4, 0.65);
+    playSound(dim, V.WITHER_SPAWN, c, 1.0, 0.6);
     tell(dim, c, 60, LINES.death);
     title(dim, c, 60, "§5§lKIL'JAEDEN", "§7cae derrotado...");
-    for (let t = 0; t < TIMING.death; t++) {
+    const TOTAL = TIMING.death;
+    for (let t = 0; t < TOTAL; t++) {
       if (!isValid(b)) return;
-      if (t % 3 === 0) {
-        const p = { x: c.x + rand(-3.5, 3.5), y: c.y + rand(0.3, BOSS.height), z: c.z + rand(-3.5, 3.5) };
+      const k = t / TOTAL;
+      const lift = t < 38 ? 4.6 * (t / 38) : 4.6 + 1.7 * ((t - 38) / Math.max(1, TOTAL - 38));
+      const mid = { x: c.x, y: c.y + lift + 3, z: c.z };
+      const every = t < 38 ? 14 : t < 80 ? 8 : 4;
+      if (t % every === 0) {
+        const p = { x: mid.x + rand(-3.5, 3.5), y: mid.y + rand(-3, 4), z: mid.z + rand(-3.5, 3.5) };
         explosion(dim, p);
         sphereBurst(dim, p, 6, 1, P.SPARK);
+        playSound(dim, SND.DEATH_POP, p, rand(0.7, 1.1), rand(0.75, 1.3));
+        if (t % (every * 2) === 0) playSound(dim, V.EXPLODE, p, 0.7, rand(0.5, 0.8));
       }
-      if (t % 12 === 0) { column(dim, c, 9, 0.6, P.PILLAR); shake(dim, c, 40, 0.5, 0.6); }
+      if (t % 12 === 0) column(dim, c, 10 + lift, 0.6, P.PILLAR);
+      if (t % 4 === 0) aura(dim, { x: c.x, y: c.y + lift, z: c.z }, BOSS.height, BOSS.auraRadius * 1.4, P.GLOW, 6);
+      if (t > 38 && t % 10 === 0) runeCircle(dim, c, "l");
+      if (t % 5 === 0) shake(dim, c, 55, 0.25 + 0.75 * k, 0.5);
+      if (t === TOTAL - 20) playSound(dim, V.THUNDER, c, 1.5, 0.7);
       await sleep(1);
     }
     finalDeath(st);
@@ -529,11 +590,28 @@ function finalDeath(st, loc, dim) {
   const l = loc ?? (isValid(b) ? b.location : undefined);
   const d = dim ?? (isValid(b) ? b.dimension : undefined);
   if (!l || !d) return;
-  particle(d, P.DEATH, { x: l.x, y: l.y + 1.5, z: l.z });
-  particle(d, P.RING, { x: l.x, y: l.y + 0.2, z: l.z });
-  column(d, l, 14, 0.5, P.PILLAR);
-  playSound(d, SND.HIT, l, 2, 0.6);
-  shake(d, l, 60, 1, 1.5);
+  const top = { x: l.x, y: l.y + 6, z: l.z };
+  playSound(d, SND.DEATH_FINAL, l, 2.4, 1);
+  playSound(d, V.EXPLODE, l, 2.0, 0.5);
+  playSound(d, V.THUNDER, l, 1.6, 0.7);
+  playSound(d, V.WITHER_DEATH, l, 1.4, 0.7);
+  playSound(d, V.DRAGON_DEATH, l, 1.0, 0.8);
+  particle(d, P.DEATH, top);
+  particle(d, P.FLASH, top);
+  particle(d, "minecraft:huge_explosion_emitter", top);
+  column(d, l, 16, 0.5, P.PILLAR);
+  shake(d, l, 70, 1, 2);
+  for (let i = 0; i < 4; i++) {
+    system.runTimeout(() => {
+      particle(d, P.RING, { x: l.x, y: l.y + 0.2 + i * 1.5, z: l.z });
+      particle(d, P.DUST, l);
+    }, i * 5);
+  }
+  system.runTimeout(() => {
+    playSound(d, V.EXPLODE, l, 1.6, 0.4);
+    particle(d, P.DEATH, { x: l.x, y: l.y + 4, z: l.z });
+    shake(d, l, 70, 0.6, 1.2);
+  }, 14);
   clearDragons(st, true);
   const secs = st.fightStart ? (system.currentTick - st.fightStart) / 20 : 0;
   const r = recordVictory(st.diff.id, secs);

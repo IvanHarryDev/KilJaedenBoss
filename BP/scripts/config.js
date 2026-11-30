@@ -79,6 +79,15 @@ export const SND = Object.freeze({
   VANISH: "kj.boss.vanish",
   PHASE: "kj.boss.phase",
   DEATH: "kj.boss.death",
+  STOMP_IMPACT: "kj.boss.stomp_impact",
+  STOMP_LAUNCH: "kj.boss.stomp_launch",
+  SLAM_FALL: "kj.boss.slam_fall",
+  WAVE_CHARGE: "kj.boss.wave_charge",
+  WAVE_RELEASE: "kj.boss.wave_release",
+  WAVE_EXPAND: "kj.boss.wave_expand",
+  DEATH_RUMBLE: "kj.boss.death_rumble",
+  DEATH_POP: "kj.boss.death_pop",
+  DEATH_FINAL: "kj.boss.death_final",
   STEP: "kj.boss.step",
   GROWL: "kj.boss.growl",
   HURT: "kj.boss.hurt",
@@ -95,4 +104,13 @@ export const LINES = Object.freeze({
   inter1: "§5§lKil'jaeden§r§7: ¡Sentid cómo se desvanece vuestra esperanza!",
   inter2: "§5§lKil'jaeden§r§7: ¡La Legión no puede ser detenida!",
   death: "§5§lKil'jaeden§r§7: Esto... no... es el final...",
+});
+
+export const V = Object.freeze({
+  EXPLODE: "random.explode",
+  THUNDER: "ambient.weather.thunder",
+  WITHER_DEATH: "mob.wither.death",
+  WITHER_SPAWN: "mob.wither.spawn",
+  DRAGON_DEATH: "mob.enderdragon.death",
+  DRAGON_GROWL: "mob.enderdragon.growl",
 });
